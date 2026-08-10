@@ -1,0 +1,49 @@
+# systemd unit for the EXXY portal. Installed by installer.sh to
+# /etc/systemd/system/exxy.service. Run `sudo systemctl daemon-reload`
+# after editing this file.
+#
+# Assumes:
+#   - App lives at /opt/exxy/application (installer.sh default)
+#   - Environment file at /etc/exxy/exxy.env (sourced from .env)
+#   - Dedicated unprivileged user 'exxy' owns the app and data dirs
+#
+# Operations:
+#   sudo systemctl status  exxy
+#   sudo systemctl restart exxy
+#   sudo journalctl -u exxy -f            # follow logs
+#   sudo journalctl -u exxy --since today # today's logs
+
+[Unit]
+Description=EXXY POD Utility Portal
+Documentation=https://github.com/fraland42/exxy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=exxy
+Group=exxy
+WorkingDirectory=/opt/exxy/application
+EnvironmentFile=/etc/exxy/exxy.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node /opt/exxy/application/server.js
+Restart=on-failure
+RestartSec=5
+
+# Hardening — drop what the app doesn't need. The portal serves static files
+# and runs the local SQLite DB, so it doesn't need network beyond loopback,
+# and it doesn't need to write outside its working dir.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/exxy/application/data
+# /opt/exxy/application needs to be writable for the SQLite WAL files even
+# when ProtectSystem=strict; the path below is the project root.
+ReadWritePaths=/opt/exxy/application
+
+# Resource limits — generous defaults, tune to your VPS size.
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

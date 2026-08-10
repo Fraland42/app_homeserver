@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bulk Slogan + Graphic Design Generator · EXXY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Bungee&family=Caveat&family=DM+Serif+Display&family=Fraunces:wght@400;700&family=Oswald:wght@400;700&family=Permanent+Marker&family=Playfair+Display:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{--bg:#FAF7F0;--ink:#111;--rust:#B84A1F;--mustard:#D4A017;--muted:#6b665d;--panel:#fffdf8}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+body{min-height:100vh}.app{max-width:1800px;margin:auto;padding:18px}
+header{border:3px solid var(--ink);background:var(--panel);padding:20px 22px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:end;gap:18px}
+h1{font-size:clamp(25px,3vw,42px);margin:0;font-weight:900;letter-spacing:-1.5px}.kicker{font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1.5px;color:var(--rust);margin-bottom:5px}
+.header-note{font-size:13px;font-weight:700;max-width:440px;line-height:1.4}
+.workspace{display:grid;grid-template-columns:minmax(280px,1fr) minmax(310px,1.05fr) minmax(400px,1.55fr);gap:16px;align-items:start}
+.panel{border:3px solid var(--ink);background:var(--panel);padding:16px;min-width:0}.panel h2{font-size:18px;margin:0 0 13px;text-transform:uppercase;letter-spacing:.5px}
+.section{border-top:2px solid var(--ink);padding:14px 0}.section:first-of-type{border-top:0;padding-top:0}
+label{display:block;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.7px;margin-bottom:7px}
+input[type=text],textarea,select{width:100%;border:2px solid var(--ink);background:#fff;padding:10px;font:inherit;border-radius:0}
+textarea{min-height:245px;resize:vertical;line-height:1.45}.field{margin-bottom:14px}
+.drop{border:3px dashed var(--ink);min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;cursor:pointer;background:#fff}
+.drop.drag{background:#f0e9dc;border-color:var(--rust)}.drop small{display:block;color:var(--muted);margin-top:6px;font-weight:700}.drop input{display:none}
+.thumb{display:none;margin-top:10px;border:2px solid var(--ink);padding:8px;background:#fff;text-align:center}.thumb.show{display:block}.thumb img{max-height:130px;max-width:100%;object-fit:contain}
+.control{margin-bottom:13px}.range-row{display:grid;grid-template-columns:1fr 64px;gap:9px;align-items:center}.range-row output{border:2px solid var(--ink);padding:6px;text-align:center;font-weight:800;background:#fff}
+input[type=range]{width:100%;accent-color:var(--rust)}
+.segment{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink)}.segment button{border:0;border-right:2px solid var(--ink);background:#fff;padding:9px;font-weight:900;cursor:pointer}.segment button:last-child{border-right:0}.segment button.active{background:var(--rust);color:white}
+.btn{border:3px solid var(--ink);background:#fff;padding:11px 13px;font-weight:900;text-transform:uppercase;cursor:pointer;border-radius:0}.btn:hover{transform:translateY(-1px)}.btn.primary{background:var(--rust);color:#fff}.btn.success{background:var(--mustard)}.btn.wide{width:100%}.btn:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.presets{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.chip{border:2px solid var(--ink);background:#fff;padding:7px 9px;font-size:12px;font-weight:800;cursor:pointer}
+.details summary{font-weight:900;cursor:pointer;text-transform:uppercase;font-size:12px}.details{border-top:2px solid var(--ink);padding-top:12px}
+.ai-status{font-size:12px;font-weight:700;color:var(--muted);margin-top:8px;min-height:16px}.ai-status.err{color:var(--rust)}.ai-status.ok{color:var(--muted)}
+.ai-preview{display:none;margin-top:10px;border:2px solid var(--ink);padding:8px;background:#fff;text-align:center}.ai-preview.show{display:block}.ai-preview img{max-height:160px;max-width:100%;object-fit:contain}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.count{font-weight:900;font-size:12px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{border:3px solid var(--ink);background:#fff;padding:9px}.artboard{position:relative;width:100%;aspect-ratio:5/6;overflow:hidden;background-color:#fff;background-image:linear-gradient(45deg,#eee 25%,transparent 25%),linear-gradient(-45deg,#eee 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#eee 75%),linear-gradient(-45deg,transparent 75%,#eee 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
+.artboard.shirt-black{background:#111;background-image:none}.artboard.shirt-white{background:#fff;background-image:none}
+.svg-wrap{position:absolute;inset:0}.card-foot{display:flex;justify-content:space-between;gap:7px;margin-top:8px}.card-foot button{flex:1;padding:8px 5px;font-size:11px}
+.empty{border:3px dashed var(--ink);padding:50px 18px;text-align:center;font-weight:800;color:var(--muted)}
+.notice{font-size:12px;font-weight:700;line-height:1.4;color:var(--muted);margin-top:8px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}.modal.show{display:flex}.modal-box{background:var(--panel);border:3px solid var(--ink);max-width:min(900px,96vw);max-height:94vh;padding:12px;position:relative}.modal-box .close{position:absolute;right:8px;top:8px}.modal img{max-width:100%;max-height:86vh;display:block}
+.disabled{opacity:.45;pointer-events:none}
+@media(max-width:1100px){.workspace{grid-template-columns:1fr 1fr}.panel.preview-panel{grid-column:1/-1}}
+@media(max-width:700px){.app{padding:9px}header{display:block}.workspace{grid-template-columns:1fr}.panel.preview-panel{grid-column:auto}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="kicker">POD Utility Suite · EXXY Portal</div><h1>Bulk Slogan + Graphic Generator</h1></div><div class="header-note">One illustration. Many niches. Generate transparent 4500 × 5400 POD-ready PNGs, optionally with AI-generated illustrations and slogans from your server.</div></header>
+<div class="workspace">
+<section class="panel">
+<h2>01 · Graphic & Slogans</h2>
+<div class="section">
+<label>Graphic</label>
+<div class="drop" id="drop">Drop PNG, JPG, or WebP here<br><small>or click to choose a file · transparent PNG preferred</small><input id="file" type="file" accept="image/png,image/jpeg,image/webp"></div>
+<div class="thumb" id="thumb"><img id="thumbImg"><div class="notice">Graphic stored locally with your preset.</div></div>
+</div>
+<div class="section">
+<details class="details" id="aiIllustrationPanel">
+<summary>AI Illustration · optional</summary>
+<div style="padding-top:14px">
+<div class="control"><label>Image Model</label><select id="aiImageModel"></select></div>
+<div class="control"><label>Subject</label><input id="aiImagePrompt" type="text" placeholder="vintage cowboy boot, line-art, transparent background"></div>
+<div class="actions"><button class="btn" id="aiImageGen">Generate Illustration</button></div>
+<div class="ai-preview" id="aiImagePreview"><img id="aiImagePreviewImg"></div>
+<div class="ai-status" id="aiImageStatus"></div>
+<div class="notice">Generated images are staged on the portal under /tmp/. Click "Use as Graphic" to load one.</div>
+</div>
+</details>
+</div>
+<div class="section">
+<div class="control"><label>Graphic Size</label><div class="range-row"><input id="gSize" type="range" min="10" max="90" value="55"><output id="gSizeOut">55%</output></div></div>
+<div class="control"><label>Vertical Position</label><div class="range-row"><input id="gY" type="range" min="10" max="90" value="55"><output id="gYOut">55%</output></div></div>
+<label>Horizontal Alignment</label><div class="segment" id="align"><button data-v="left">Left</button><button class="active" data-v="center">Center</button><button data-v="right">Right</button></div>
+</div>
+<div class="section">
+<details class="details" id="aiSlogansPanel">
+<summary>AI Slogans · optional</summary>
+<div style="padding-top:14px">
+<div class="control"><label>Text Model</label><select id="aiTextModel"></select></div>
+<div class="control"><label>Theme / Niche</label><input id="aiSloganPrompt" type="text" placeholder="country music, southern pride, line-art tees"></div>
+<div class="control"><label>Count</label><div class="range-row"><input id="aiSloganCount" type="range" min="5" max="50" value="20"><output id="aiSloganCountOut">20</output></div></div>
+<div class="actions"><button class="btn" id="aiSloganGen">Generate Slogans</button></div>
+<div class="ai-status" id="aiSloganStatus"></div>
+<div class="notice">Appends generated slogans to the textarea below — edit or delete freely before clicking Generate.</div>
+</div>
+</details>
+</div>
+<div class="section">
+<label>Slogans · one per line</label>
+<textarea id="slogans">Raised on sweet tea and Jesus
+Born to be wild, forced to work
+Just a girl who loves horses
+Small town girl, big city dreams</textarea>
+<div class="notice">Each non-empty line becomes a separate design.</div>
+</div>
+<div class="section">
+<label>Static Sub-text · optional</label><input id="subtext" type="text" placeholder="EST. 2024 or NASHVILLE, TN">
+<div class="actions" style="margin-top:12px"><button class="btn" id="savePreset">Save as Preset</button><button class="btn primary" id="generate">Generate</button></div>
+<div id="presets" class="presets"></div>
+</div>
+<div class="section">
+<details class="details" id="projectsPanel">
+<summary>Projects · server library</summary>
+<div style="padding-top:14px">
+<div class="actions"><button class="btn" id="projectSaveAs">Save As…</button><button class="btn" id="projectNew">New / Clear</button></div>
+<div class="notice" id="projectStatus">Auto-saves to the server when you click Generate.</div>
+<div class="presets" id="projectList" style="margin-top:10px"></div>
+</div>
+</details>
+</div>
+</section>
+
+<section class="panel">
+<h2>02 · Design Controls</h2>
+<div class="section">
+<label>Main Slogan Position</label><select id="position"><option>Above Graphic</option><option>Below Graphic</option></select>
+<label style="margin-top:13px">Layout Preset</label><select id="layoutPreset"><option>Vintage Athletic</option><option>Minimalist Stack</option><option>Circle Badge</option><option>Simple Below</option><option>Custom</option></select>
+</div>
+<div class="section">
+<label>Main Slogan</label>
+<div class="control"><label>Font</label><select id="font"></select></div>
+<div class="control"><label>Text Color</label><select id="color"><option value="#111111">Black</option><option value="#FFFFFF">White</option><option value="#F5E6D3">Cream</option><option value="#B84A1F">Rust</option><option value="#2D4F3F">Forest</option><option value="#D4A017">Mustard</option></select></div>
+<div class="control"><label>Font Size</label><div class="range-row"><input id="fontSize" type="range" min="5" max="22" value="11"><output id="fontSizeOut">11%</output></div></div>
+<div class="control"><label>Letter Spacing</label><div class="range-row"><input id="letter" type="range" min="-2" max="15" value="0"><output id="letterOut">0px</output></div></div>
+<div class="control"><label>Text Transform</label><select id="transform"><option>None</option><option>UPPERCASE</option><option>lowercase</option></select></div>
+<div class="control"><label>Text Effect</label><select id="effect"><option>Straight</option><option>Arch Up</option><option>Arch Down</option><option>Circle</option><option>Wave</option></select></div>
+<div class="control" id="curveControl"><label>Curve Intensity</label><div class="range-row"><input id="curve" type="range" min="0" max="100" value="45"><output id="curveOut">45%</output></div></div>
+</div>
+<div class="section" id="subControlsSection">
+<details class="details"><summary>Sub-text Controls</summary>
+<div style="padding-top:14px">
+<div class="control"><label>Font</label><select id="subFont"></select></div>
+<div class="control"><label>Color</label><select id="subColor"><option value="#111111">Black</option><option value="#FFFFFF">White</option><option value="#F5E6D3">Cream</option><option value="#B84A1F">Rust</option><option value="#2D4F3F">Forest</option><option value="#D4A017">Mustard</option></select></div>
+<div class="control"><label>Size</label><div class="range-row"><input id="subSize" type="range" min="2" max="12" value="5"><output id="subSizeOut">5%</output></div></div>
+<div class="control"><label>Letter Spacing</label><div class="range-row"><input id="subLetter" type="range" min="-2" max="15" value="1"><output id="subLetterOut">1px</output></div></div>
+<div class="control"><label>Transform</label><select id="subTransform"><option>None</option><option>UPPERCASE</option><option>lowercase</option></select></div>
+<div class="control"><label>Text Effect</label><select id="subEffect"><option>Straight</option><option>Arch Up</option><option>Arch Down</option><option>Circle</option><option>Wave</option></select></div>
+<div class="control"><label>Curve Intensity</label><div class="range-row"><input id="subCurve" type="range" min="0" max="100" value="30"><output id="subCurveOut">30%</output></div></div>
+</div></details>
+</div>
+<div class="section">
+<label>Background Preview</label><div class="segment" id="background"><button class="active" data-v="transparent">Transparent</button><button data-v="white">White Shirt</button><button data-v="black">Black Shirt</button></div>
+</div>
+<div class="notice">Exports always use transparency. Text is rendered in SVG with native text paths for curved effects. AI features call /api/generate on the EXXY portal.</div>
+</section>
+
+<section class="panel preview-panel">
+<div class="preview-head"><h2 style="margin:0">03 · Preview Grid</h2><button class="btn success" id="downloadAll">Download All (ZIP)</button></div>
+<div id="count" class="count" style="margin-bottom:10px">0 designs</div>
+<div id="grid" class="grid"><div class="empty">Upload a graphic, keep the sample slogans or add your own, then press Generate.</div></div>
+</section>
+</div>
+</div>
+<div class="modal" id="modal"><div class="modal-box"><button class="btn close" id="closeModal">Close</button><img id="modalImg"></div></div>
+
+<script type="module">
+import { buildSvg, slug as toSlug } from './lib/render.js';
+import {
+  listProjects, createProject, updateProject, deleteProject,
+  uploadAsset, saveScratch, loadScratch,
+} from '/lib/projects-client.js';
+import {
+  listPresets, createPreset, deletePreset, migrateLocalPresets,
+} from '/lib/portal-client.js';
+
+const W = 4500, H = 5400;
+const fonts = ["Bebas Neue","Anton","Archivo Black","Oswald","Playfair Display","Abril Fatface","DM Serif Display","Bungee","Space Grotesk","Permanent Marker","Caveat","Fraunces"];
+const $ = id => document.getElementById(id);
+let graphicData = "", designs = [];
+
+function populateFonts() {
+  for (const id of ["font","subFont"]) {
+    $(id).innerHTML = fonts.map(f => `<option style="font-family:'${f}'">${f}</option>`).join("");
+  }
+}
+populateFonts();
+$("font").value = "Bebas Neue";
+$("subFont").value = "Oswald";
+
+function syncRange(id, out, suffix = "%") {
+  const el = $(id), o = $(out);
+  const f = () => o.textContent = el.value + suffix;
+  el.addEventListener("input", f);
+  f();
+}
+syncRange("gSize","gSizeOut");
+syncRange("gY","gYOut");
+syncRange("fontSize","fontSizeOut");
+syncRange("letter","letterOut","px");
+syncRange("curve","curveOut");
+syncRange("subSize","subSizeOut");
+syncRange("subLetter","subLetterOut","px");
+syncRange("subCurve","subCurveOut");
+syncRange("aiSloganCount","aiSloganCountOut","");
+
+function setSegment(id, value) {
+  document.querySelectorAll(`#${id} button`).forEach(b => b.classList.toggle("active", b.dataset.v === value));
+}
+function segmentValue(id) {
+  return document.querySelector(`#${id} button.active`)?.dataset.v || "center";
+}
+document.querySelectorAll("#align button,#background button").forEach(b => b.onclick = () => setSegment(b.parentElement.id, b.dataset.v));
+
+function loadGraphic(file) {
+  if (!file) return;
+  if (!/^image\/(png|jpeg|webp)$/.test(file.type)) {
+    alert("Please choose PNG, JPG, or WebP.");
+    return;
+  }
+  const r = new FileReader();
+  r.onload = () => {
+    graphicData = r.result;
+    $("thumbImg").src = graphicData;
+    $("thumb").classList.add("show");
+    saveAuto();
+  };
+  r.readAsDataURL(file);
+}
+$("file").onchange = e => loadGraphic(e.target.files[0]);
+$("drop").onclick = () => $("file").click();
+["dragenter","dragover"].forEach(x => $("drop").addEventListener(x, e => { e.preventDefault(); $("drop").classList.add("drag"); }));
+["dragleave","drop"].forEach(x => $("drop").addEventListener(x, e => { e.preventDefault(); $("drop").classList.remove("drag"); }));
+$("drop").addEventListener("drop", e => loadGraphic(e.dataTransfer.files[0]));
+
+function getSettings() {
+  return {
+    graphicData,
+    graphicSize: +$("gSize").value,
+    graphicY: +$("gY").value,
+    align: segmentValue("align"),
+    subtext: $("subtext").value,
+    position: $("position").value,
+    layout: $("layoutPreset").value,
+    font: $("font").value,
+    color: $("color").value,
+    fontSize: +$("fontSize").value,
+    letter: +$("letter").value,
+    transform: $("transform").value,
+    effect: $("effect").value,
+    curve: +$("curve").value,
+    subFont: $("subFont").value,
+    subColor: $("subColor").value,
+    subSize: +$("subSize").value,
+    subLetter: +$("subLetter").value,
+    subTransform: $("subTransform").value,
+    subEffect: $("subEffect").value,
+    subCurve: +$("subCurve").value,
+  };
+}
+function applySettings(s) {
+  if (!s) return;
+  graphicData = s.graphicData || "";
+  if (graphicData) { $("thumbImg").src = graphicData; $("thumb").classList.add("show"); }
+  for (const [id, key] of [
+    ["gSize","graphicSize"], ["gY","graphicY"], ["subtext","subtext"], ["position","position"],
+    ["layoutPreset","layout"], ["font","font"], ["color","color"], ["fontSize","fontSize"],
+    ["letter","letter"], ["transform","transform"], ["effect","effect"], ["curve","curve"],
+    ["subFont","subFont"], ["subColor","subColor"], ["subSize","subSize"], ["subLetter","subLetter"],
+    ["subTransform","subTransform"], ["subEffect","subEffect"], ["subCurve","subCurve"],
+  ]) {
+    if (s[key] !== undefined) $(id).value = s[key];
+  }
+  setSegment("align", s.align || "center");
+  ["gSize","gY","fontSize","letter","curve","subSize","subLetter","subCurve"].forEach(id => $(id).dispatchEvent(new Event("input")));
+  updateCurveState();
+}
+function saveAuto() {
+  try { localStorage.setItem("bulkSloganAuto", JSON.stringify(getSettings())); } catch (e) {}
+}
+function restore() {
+  // Local settings auto-save (crash recovery only). Presets and projects are
+  // server-backed as of Stage 7.
+  try {
+    const s = JSON.parse(localStorage.getItem("bulkSloganAuto") || "null");
+    if (s) applySettings(s);
+  } catch (e) {}
+}
+function renderPresets(list) {
+  $("presets").innerHTML = list.length
+    ? list.map(p => `<button class="chip" data-id="${p.id}" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</button>
+        <button class="chip" data-del="${p.id}" title="Delete" style="background:var(--rust);color:#fff">×</button>`).join("")
+    : `<span class="notice">No saved presets yet.</span>`;
+  document.querySelectorAll("#presets [data-id]").forEach(b => b.onclick = async () => {
+    try {
+      const p = await (await import('/lib/portal-client.js')).getPreset(+b.dataset.id);
+      applySettings(p.settings);
+      saveAuto();
+      setPresetStatus(`Loaded "${p.name}".`, "ok");
+    } catch (e) { setPresetStatus(e.message, "err"); }
+  });
+  document.querySelectorAll("#presets [data-del]").forEach(b => b.onclick = async () => {
+    if (!confirm("Delete this preset?")) return;
+    try {
+      await deletePreset(+b.dataset.del);
+      await refreshPresets();
+      setPresetStatus("Deleted.", "ok");
+    } catch (e) { setPresetStatus(e.message, "err"); }
+  });
+}
+
+function setPresetStatus(text, cls = "") {
+  // The preset chips live in the same panel as the "Save as Preset" button,
+  // so we re-use the project status line for status to keep the UI compact.
+  const el = $("projectStatus");
+  if (!el) return;
+  el.textContent = text;
+  el.className = `notice ${cls}`;
+}
+
+async function refreshPresets() {
+  try {
+    const list = await listPresets('slogan-generator');
+    renderPresets(list);
+  } catch (e) {
+    $("presets").innerHTML = `<span class="notice" style="color:var(--rust)">Couldn't reach /api/presets.</span>`;
+  }
+}
+
+$("savePreset").onclick = async () => {
+  if (!graphicData) { alert("Upload a graphic before saving a preset."); return; }
+  const name = prompt("Preset name:", "My POD Set");
+  if (!name) return;
+  try {
+    await createPreset(name, 'slogan-generator', getSettings());
+    await refreshPresets();
+    setPresetStatus(`Saved "${name}".`, "ok");
+  } catch (e) { setPresetStatus(e.message, "err"); }
+};
+
+// --- project library --------------------------------------------------------
+
+const TOOL_NAME = 'slogan-generator';
+const projectStatus = $("projectStatus");
+const projectList = $("projectList");
+
+function setProjectStatus(text, cls = "") {
+  projectStatus.textContent = text;
+  projectStatus.className = `notice ${cls}`;
+}
+
+async function refreshProjectList() {
+  try {
+    const projects = await listProjects(TOOL_NAME);
+    if (!projects.length) {
+      projectList.innerHTML = `<span class="notice">No saved projects yet.</span>`;
+      return;
+    }
+    projectList.innerHTML = projects.map(p =>
+      `<button class="chip" data-id="${p.id}" title="Updated ${new Date(p.updated_at * 1000).toLocaleString()}">${escapeHtml(p.name)} · ${new Date(p.updated_at * 1000).toLocaleDateString()}</button>
+       <button class="chip" data-del="${p.id}" title="Delete" style="background:var(--rust);color:#fff">×</button>`
+    ).join("");
+    projectList.querySelectorAll("[data-id]").forEach(b => b.onclick = async () => {
+      const id = +b.dataset.id;
+      try {
+        const p = await getProject(id);
+        await loadProjectIntoUi(p);
+        setProjectStatus(`Loaded "${p.name}".`, "ok");
+      } catch (e) { setProjectStatus(e.message, "err"); }
+    });
+    projectList.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
+      if (!confirm("Delete this project and its uploaded graphic?")) return;
+      try {
+        await deleteProject(+b.dataset.del);
+        await refreshProjectList();
+        setProjectStatus("Deleted.", "ok");
+      } catch (e) { setProjectStatus(e.message, "err"); }
+    });
+  } catch (e) {
+    projectList.innerHTML = `<span class="notice" style="color:var(--rust)">Couldn't reach /api/projects.</span>`;
+  }
+}
+
+/**
+ * Apply a project payload to the UI. Asset (if any) is fetched from the
+ * server's /projects/<id>/graphic.<ext> path and loaded into graphicData.
+ */
+async function loadProjectIntoUi(p) {
+  applySettings(p.payload);
+  const assetPath = p.payload?.assetPath;
+  if (assetPath) {
+    try {
+      const res = await fetch(assetPath);
+      if (res.ok) {
+        const blob = await res.blob();
+        const reader = new FileReader();
+        reader.onload = () => {
+          graphicData = reader.result;
+          $("thumbImg").src = graphicData;
+          $("thumb").classList.add("show");
+          saveAuto();
+        };
+        reader.readAsDataURL(blob);
+      }
+    } catch { /* asset missing — settings still loaded */ }
+  } else {
+    graphicData = "";
+    $("thumbImg").removeAttribute("src");
+    $("thumb").classList.remove("show");
+  }
+}
+
+async function persistCurrentAsScratch() {
+  if (!graphicData) return; // no point saving empty state
+  setProjectStatus("Auto-saving…");
+  try {
+    const payload = { ...getSettings(), assetPath: undefined };
+    // Strip graphicData from the JSON payload — uploaded separately.
+    const { graphicData: _gd, ...rest } = payload;
+    const scratch = await saveScratch(TOOL_NAME, rest);
+    // Re-upload the graphic so the scratch project's asset stays in sync.
+    if (graphicData) await uploadAsset(scratch.id, graphicData);
+    setProjectStatus("Auto-saved to server.", "ok");
+  } catch (e) {
+    setProjectStatus(`Auto-save failed: ${e.message}`, "err");
+  }
+}
+
+$("projectSaveAs").onclick = async () => {
+  const name = prompt("Project name:", "");
+  if (!name) return;
+  try {
+    const payload = getSettings();
+    const { graphicData: _gd, ...rest } = payload;
+    const project = await createProject(name, TOOL_NAME, rest);
+    if (graphicData) await uploadAsset(project.id, graphicData);
+    await refreshProjectList();
+    setProjectStatus(`Saved "${name}".`, "ok");
+  } catch (e) { setProjectStatus(e.message, "err"); }
+};
+
+$("projectNew").onclick = () => {
+  if (!confirm("Clear the current design and start fresh? Your saved projects are safe.")) return;
+  // Reset settings to defaults, drop the graphic.
+  const fresh = {
+    graphicData: "", graphicSize: 55, graphicY: 55, align: "center",
+    subtext: "", position: "Above Graphic", layout: "Vintage Athletic",
+    font: "Bebas Neue", color: "#111111", fontSize: 11, letter: 0,
+    transform: "None", effect: "Arch Up", curve: 45,
+    subFont: "Oswald", subColor: "#111111", subSize: 5, subLetter: 1,
+    subTransform: "None", subEffect: "Arch Down", subCurve: 35,
+  };
+  graphicData = "";
+  $("thumbImg").removeAttribute("src");
+  $("thumb").classList.remove("show");
+  $("slogans").value = "";
+  $("subtext").value = "";
+  applySettings(fresh);
+  saveAuto();
+  setProjectStatus("Started a new project. Auto-save resumes on next Generate.", "ok");
+};
+
+/**
+ * Try to restore from the scratch project on load. LocalStorage still works
+ * for crash recovery (immediate, no network), but the scratch project is the
+ * source of truth across browser restarts and devices.
+ */
+async function restoreScratch() {
+  try {
+    const scratch = await loadScratch(TOOL_NAME);
+    if (scratch) await loadProjectIntoUi({ payload: scratch });
+  } catch { /* server unreachable — localStorage already restored by restore() */ }
+}
+
+const presetRules = {
+  "Vintage Athletic":   { position: "Above Graphic", effect: "Arch Up",   font: "Bebas Neue", fontSize: 11, curve: 45, subEffect: "Arch Down", subSize: 5, subFont: "Oswald", subCurve: 35 },
+  "Minimalist Stack":  { position: "Above Graphic", effect: "Straight", font: "Space Grotesk", fontSize: 8, curve: 0, subtext: "", subEffect: "Straight" },
+  "Circle Badge":      { position: "Above Graphic", effect: "Circle",   font: "Bebas Neue", fontSize: 7, curve: 55, subEffect: "Straight", subSize: 4 },
+  "Simple Below":      { position: "Below Graphic", effect: "Straight", font: "Bebas Neue", fontSize: 9, curve: 0, subEffect: "Straight" },
+};
+$("layoutPreset").onchange = () => {
+  const p = presetRules[$("layoutPreset").value];
+  if (p) applySettings({ ...getSettings(), ...p });
+  updateCurveState(); saveAuto();
+};
+function updateCurveState() {
+  const disabled = $("effect").value === "Straight";
+  $("curveControl").classList.toggle("disabled", disabled);
+  $("curve").disabled = disabled;
+}
+$("effect").onchange = () => { updateCurveState(); saveAuto(); };
+$("subEffect").onchange = saveAuto;
+["gSize","gY","subtext","position","font","color","fontSize","letter","transform","curve","subFont","subColor","subSize","subLetter","subTransform","subCurve"].forEach(id => $(id).addEventListener("change", saveAuto));
+
+// --- AI panels ------------------------------------------------------------
+
+/**
+ * Fetch the live model catalog from OmniRouter and populate the dropdowns.
+ * A model that disappears from the catalog (key removed, allowlist changed)
+ * won't be selected on next load — we fall back to the first available.
+ */
+let aiTextModels = [];
+let aiImageModels = [];
+
+async function loadModelCatalog() {
+  try {
+    const res = await fetch('/api/omnirouter/models');
+    const data = await res.json();
+    aiTextModels = data.models.filter(m => m.kind === 'text');
+    aiImageModels = data.models.filter(m => m.kind === 'image');
+
+    $("aiTextModel").innerHTML = aiTextModels.length
+      ? aiTextModels.map(m => `<option value="${m.provider}:${m.id}">${m.label} · ${m.provider}</option>`).join("")
+      : `<option value="">No text providers configured</option>`;
+    $("aiImageModel").innerHTML = aiImageModels.length
+      ? aiImageModels.map(m => `<option value="${m.provider}:${m.id}">${m.label} · ${m.provider}</option>`).join("")
+      : `<option value="">No image providers configured</option>`;
+    $("aiTextModel").disabled = aiTextModels.length === 0;
+    $("aiImageModel").disabled = aiImageModels.length === 0;
+    $("aiSloganGen").disabled = aiTextModels.length === 0;
+    $("aiImageGen").disabled = aiImageModels.length === 0;
+    if (aiTextModels.length === 0) setStatus("aiSloganStatus", "Configure an API key on the portal to enable AI slogans.", "err");
+    if (aiImageModels.length === 0) setStatus("aiImageStatus", "Configure an API key on the portal to enable AI illustrations.", "err");
+  } catch (e) {
+    setStatus("aiSloganStatus", "Couldn't reach /api/omnirouter/models.", "err");
+    setStatus("aiImageStatus", "Couldn't reach /api/omnirouter/models.", "err");
+  }
+}
+
+function setStatus(id, text, cls = "") {
+  const el = $(id);
+  el.textContent = text;
+  el.className = `ai-status ${cls}`;
+}
+
+function parseModelValue(v) {
+  const idx = v.indexOf(":");
+  if (idx === -1) return null;
+  return { provider: v.slice(0, idx), model: v.slice(idx + 1) };
+}
+
+$("aiSloganGen").onclick = async () => {
+  const sel = parseModelValue($("aiTextModel").value);
+  const theme = $("aiSloganPrompt").value.trim();
+  const count = +$("aiSloganCount").value;
+  if (!sel) return setStatus("aiSloganStatus", "Select a model.", "err");
+  if (!theme) return setStatus("aiSloganStatus", "Enter a theme.", "err");
+
+  const btn = $("aiSloganGen");
+  btn.disabled = true;
+  setStatus("aiSloganStatus", `Generating ${count} slogans via ${sel.provider}…`);
+  try {
+    const res = await fetch("/api/generate/text", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        provider: sel.provider,
+        model: sel.model,
+        temperature: 0.9,
+        maxTokens: Math.max(400, count * 30),
+        messages: [
+          { role: "system", content: "You write short, catchy slogans for print-on-demand apparel. Output one slogan per line, no numbering, no quotes, no commentary. Keep slogans under 8 words. Vary tone across the list." },
+          { role: "user", content: `Generate ${count} distinct slogans on the theme: ${theme}` },
+        ],
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+    const lines = data.text.split(/\r?\n/).map(l => l.replace(/^\s*\d+[.)]\s*/, "").trim()).filter(Boolean);
+    const existing = $("slogans").value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    $("slogans").value = [...existing, ...lines].join("\n");
+    setStatus("aiSloganStatus", `Added ${lines.length} slogan${lines.length === 1 ? "" : "s"}. Click Generate to render.`, "ok");
+  } catch (e) {
+    setStatus("aiSloganStatus", e.message, "err");
+  } finally {
+    btn.disabled = aiTextModels.length === 0;
+  }
+};
+
+$("aiImageGen").onclick = async () => {
+  const sel = parseModelValue($("aiImageModel").value);
+  const prompt = $("aiImagePrompt").value.trim();
+  if (!sel) return setStatus("aiImageStatus", "Select a model.", "err");
+  if (!prompt) return setStatus("aiImageStatus", "Enter a subject.", "err");
+
+  const btn = $("aiImageGen");
+  btn.disabled = true;
+  $("aiImagePreview").classList.remove("show");
+  setStatus("aiImageStatus", `Generating illustration via ${sel.provider}…`);
+  try {
+    const res = await fetch("/api/generate/image", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        provider: sel.provider,
+        model: sel.model,
+        prompt: `${prompt}, isolated subject, transparent background, single illustration, no text`,
+        width: 1024,
+        height: 1024,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+    // Fetch the staged image and convert to a data: URL so we can drop it
+    // straight into the existing graphicData slot. Avoids cross-origin
+    // canvas tainting during html2canvas export.
+    const imgRes = await fetch(data.url);
+    const blob = await imgRes.blob();
+    const reader = new FileReader();
+    reader.onload = () => {
+      graphicData = reader.result;
+      $("thumbImg").src = graphicData;
+      $("thumb").classList.add("show");
+      $("aiImagePreviewImg").src = graphicData;
+      $("aiImagePreview").classList.add("show");
+      saveAuto();
+      setStatus("aiImageStatus", "Generated and loaded as the active graphic.", "ok");
+    };
+    reader.readAsDataURL(blob);
+  } catch (e) {
+    setStatus("aiImageStatus", e.message, "err");
+  } finally {
+    btn.disabled = aiImageModels.length === 0;
+  }
+};
+
+// --- existing UX ----------------------------------------------------------
+
+function cardHtml(s, i) {
+  return `<article class="card"><div class="artboard" data-index="${i}"><div class="svg-wrap">${buildSvg(s, getSettings())}</div></div><div class="card-foot"><button class="btn" data-download="${i}">Download PNG</button><button class="btn" data-enlarge="${i}">Enlarge</button></div></article>`;
+}
+async function generate() {
+  if (!graphicData) { alert("Please upload a graphic first."); return; }
+  const lines = $("slogans").value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  if (!lines.length) { alert("Enter at least one slogan."); return; }
+  await document.fonts.ready;
+  designs = lines.map((s, i) => ({ slogan: s, svg: buildSvg(s, getSettings()), name: toSlug(s) }));
+  $("count").textContent = designs.length + " designs";
+  $("grid").innerHTML = designs.map((d, i) => cardHtml(d.slogan, i)).join("");
+  applyBg(); bindCards(); saveAuto();
+  // Fire-and-forget scratch auto-save; failures surface in the project status
+  // line so the user knows the server-side state didn't update.
+  persistCurrentAsScratch();
+}
+function applyBg() {
+  const bg = segmentValue("background");
+  document.querySelectorAll(".artboard").forEach(a => {
+    a.classList.toggle("shirt-white", bg === "white");
+    a.classList.toggle("shirt-black", bg === "black");
+  });
+}
+function bindCards() {
+  document.querySelectorAll("[data-download]").forEach(b => b.onclick = () => exportPng(+b.dataset.download));
+  document.querySelectorAll("[data-enlarge]").forEach(b => b.onclick = () => {
+    const d = designs[+b.dataset.enlarge];
+    $("modalImg").src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(d.svg);
+    $("modal").classList.add("show");
+  });
+}
+async function exportPng(i) {
+  await document.fonts.ready;
+  const d = designs[i];
+  const holder = document.createElement("div");
+  holder.style.cssText = `position:fixed;left:-10000px;top:0;width:${W}px;height:${H}px;background:transparent;overflow:hidden`;
+  holder.innerHTML = `<div style="width:${W}px;height:${H}px">${d.svg}</div>`;
+  document.body.appendChild(holder);
+  try {
+    const canvas = await html2canvas(holder, { width: W, height: H, scale: 1, backgroundColor: null, useCORS: true, logging: false });
+    canvas.toBlob(blob => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = d.name + ".png";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }, "image/png");
+  } finally { holder.remove(); }
+}
+$("downloadAll").onclick = async () => {
+  if (!designs.length) { alert("Generate designs first."); return; }
+  await document.fonts.ready;
+  const zip = new JSZip();
+  for (let i = 0; i < designs.length; i++) {
+    const d = designs[i], holder = document.createElement("div");
+    holder.style.cssText = `position:fixed;left:-10000px;top:0;width:${W}px;height:${H}px`;
+    holder.innerHTML = d.svg;
+    document.body.appendChild(holder);
+    try {
+      const c = await html2canvas(holder, { width: W, height: H, scale: 1, backgroundColor: null, useCORS: true, logging: false });
+      const blob = await new Promise(r => c.toBlob(r, "image/png"));
+      zip.file(d.name + ".png", blob);
+    } finally { holder.remove(); }
+  }
+  const blob = await zip.generateAsync({ type: "blob" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "slogan-designs.zip";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$("background").addEventListener("click", () => setTimeout(applyBg, 0));
+$("generate").onclick = generate;
+$("closeModal").onclick = () => $("modal").classList.remove("show");
+$("modal").onclick = e => { if (e.target === $("modal")) $("modal").classList.remove("show"); };
+
+restore();
+updateCurveState();
+loadModelCatalog();
+// Migrate any localStorage presets to the server, then load from the server.
+// Restores the most recent scratch project from the server, then refresh the
+// project list. All run in the background; failures fall back gracefully.
+(async () => {
+  try { await migrateLocalPresets(); } catch (e) { /* server unreachable */ }
+  await refreshPresets();
+  await refreshProjectList();
+  await restoreScratch();
+})();
+</script>
+</body>
+</html>

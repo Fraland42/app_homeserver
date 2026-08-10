@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EXXY — POD Utility Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF7F0;--ink:#111;--rust:#B84A1F;--mustard:#D4A017;--muted:#6b665d;--panel:#fffdf8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Space Grotesk',Arial,Helvetica,sans-serif}
+body{min-height:100vh}
+.wrap{max-width:1100px;margin:auto;padding:24px}
+header{border:3px solid var(--ink);background:var(--panel);padding:24px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap}
+h1{font-family:'Anton',sans-serif;font-size:clamp(36px,5vw,64px);margin:0;letter-spacing:1px;text-transform:uppercase}
+.kicker{font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:2px;color:var(--rust);margin-bottom:6px}
+.sub{font-weight:700;font-size:13px;max-width:420px;color:var(--muted);line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{border:3px solid var(--ink);background:var(--panel);padding:18px;display:block;text-decoration:none;color:inherit;transition:transform .12s ease}
+.card:hover{transform:translateY(-2px)}
+.card h3{font-family:'Anton',sans-serif;font-size:22px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.5px}
+.card p{margin:0 0 14px;font-size:13px;line-height:1.5;color:var(--muted)}
+.tag{display:inline-block;border:2px solid var(--ink);padding:4px 8px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.tag.live{background:var(--mustard)}
+.tag.soon{background:#eee;color:#999}
+.cta{display:inline-block;border:3px solid var(--ink);background:var(--rust);color:#fff;padding:9px 13px;font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:.5px}
+footer{margin-top:24px;padding:14px;border-top:2px solid var(--ink);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.status{font-weight:800;text-transform:uppercase}
+.status.ok::before{content:"● ";color:var(--mustard)}
+.settings{border:3px solid var(--ink);background:var(--panel);padding:18px;margin-top:18px}
+.settings h2{font-family:'Anton',sans-serif;font-size:22px;margin:0 0 14px;text-transform:uppercase;letter-spacing:.5px}
+.settings label{display:block;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.7px;margin:14px 0 6px}
+.settings select,.settings input[type=color]{width:100%;border:2px solid var(--ink);background:#fff;padding:8px;font:inherit;border-radius:0}
+.settings input[type=color]{height:40px;padding:2px;cursor:pointer}
+.settings .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.btn{border:3px solid var(--ink);background:#fff;padding:10px 13px;font-weight:900;text-transform:uppercase;cursor:pointer;border-radius:0;font-size:12px}
+.btn.primary{background:var(--rust);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.notice{font-size:12px;font-weight:700;color:var(--muted);margin-top:8px;min-height:14px}
+.notice.err{color:var(--rust)}
+.notice.ok{color:#2D4F3F}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <div class="kicker">EXXY POD Utility Suite</div>
+    <h1>Print-on-demand tools<br>that run on your box.</h1>
+  </div>
+  <div class="sub">Self-hosted, browser-based, no subscriptions. Generate slogans, mockups, and exports entirely from your own server.</div>
+</header>
+
+<main class="grid">
+  <a class="card" href="/tools/mockup-generator/">
+    <span class="tag live">Live</span>
+    <h3>T-Shirt & Hoodie Mockups</h3>
+    <p>Composite your transparent designs onto procedural tee and hoodie silhouettes in twelve garment colors.</p>
+    <span class="cta">Open tool →</span>
+  </a>
+
+  <a class="card" href="/tools/slogan-generator/">
+    <span class="tag live">Live</span>
+    <h3>Bulk Slogan Generator</h3>
+    <p>Upload one graphic, paste a list of slogans, and generate a print-ready 4500×5400 transparent PNG for each.</p>
+    <span class="cta">Open tool →</span>
+  </a>
+</main>
+
+<section class="settings">
+  <h2>Portal Settings</h2>
+  <div class="notice" id="settingsStatus">Settings persist on the server under <code>/api/settings</code>.</div>
+
+  <label>Default Text Model · OmniRouter</label>
+  <select id="setTextModel"></select>
+
+  <label>Default Image Model · OmniRouter</label>
+  <select id="setImageModel"></select>
+
+  <label>Default Mockup Garment</label>
+  <select id="setGarment">
+    <option value="tee">T-Shirt</option>
+    <option value="hoodie">Hoodie</option>
+  </select>
+
+  <label>Default Mockup Color</label>
+  <input type="color" id="setColor" value="#111111">
+
+  <label>Default Mockup Scale (%)</label>
+  <input type="number" id="setScale" min="50" max="150" value="100">
+
+  <div class="actions">
+    <button class="btn" id="settingsSave">Save Settings</button>
+    <button class="btn primary" id="settingsReset">Reset to Defaults</button>
+  </div>
+</section>
+
+<footer>
+  <span class="status ok" id="status">Portal online</span>
+  <span>EXXY v0.1 · Node.js self-hosted</span>
+</footer>
+</div>
+
+<script type="module">
+async function getJSON(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url} → ${r.status}`);
+  return r.json();
+}
+async function putJSON(url, body) {
+  const r = await fetch(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error(`${url} → ${r.status}`);
+  return r.json();
+}
+
+// Fetch model catalog + current settings in parallel.
+const [status, models, settings] = await Promise.all([
+  getJSON('/api/status'),
+  getJSON('/api/omnirouter/models').catch(() => ({ models: [] })),
+  getJSON('/api/settings').catch(() => ({ settings: {} })),
+]);
+
+document.getElementById('status').textContent =
+  `Portal online · ${status.tools.length} tool${status.tools.length === 1 ? '' : 's'} · ${status.providers.length} provider${status.providers.length === 1 ? '' : 's'}`;
+
+// Populate the model dropdowns.
+function fillModelSelect(selectEl, kind, currentValue) {
+  const opts = models.models.filter(m => m.kind === kind);
+  selectEl.innerHTML = opts.length
+    ? opts.map(m => `<option value="${m.provider}:${m.id}">${m.label} · ${m.provider}</option>`).join('')
+    : `<option value="">No ${kind} providers configured</option>`;
+  if (currentValue && opts.some(o => `${o.provider}:${o.id}` === currentValue)) {
+    selectEl.value = currentValue;
+  }
+}
+
+fillModelSelect(document.getElementById('setTextModel'), 'text',  settings.settings.default_text_model);
+fillModelSelect(document.getElementById('setImageModel'), 'image', settings.settings.default_image_model);
+
+if (settings.settings.default_mockup_garment) document.getElementById('setGarment').value = settings.settings.default_mockup_garment;
+if (settings.settings.default_mockup_color)   document.getElementById('setColor').value   = settings.settings.default_mockup_color;
+if (settings.settings.default_mockup_scale !== undefined) document.getElementById('setScale').value = settings.settings.default_mockup_scale;
+
+const statusEl = document.getElementById('settingsStatus');
+function setStatus(text, cls = '') {
+  statusEl.textContent = text;
+  statusEl.className = `notice ${cls}`;
+}
+
+document.getElementById('settingsSave').onclick = async () => {
+  try {
+    const pairs = [
+      ['default_text_model',   document.getElementById('setTextModel').value],
+      ['default_image_model',  document.getElementById('setImageModel').value],
+      ['default_mockup_garment', document.getElementById('setGarment').value],
+      ['default_mockup_color', document.getElementById('setColor').value],
+      ['default_mockup_scale', Number(document.getElementById('setScale').value)],
+    ];
+    for (const [key, value] of pairs) {
+      await putJSON('/api/settings', { key, value });
+    }
+    setStatus('Saved.', 'ok');
+  } catch (e) { setStatus(e.message, 'err'); }
+};
+
+document.getElementById('settingsReset').onclick = async () => {
+  if (!confirm('Reset all settings to defaults?')) return;
+  try {
+    for (const key of ['default_text_model','default_image_model','default_mockup_garment','default_mockup_color','default_mockup_scale']) {
+      await fetch(`/api/settings/${key}`, { method: 'DELETE' });
+    }
+    document.getElementById('setTextModel').value = '';
+    document.getElementById('setImageModel').value = '';
+    document.getElementById('setGarment').value = 'tee';
+    document.getElementById('setColor').value = '#111111';
+    document.getElementById('setScale').value = 100;
+    setStatus('Reset to defaults.', 'ok');
+  } catch (e) { setStatus(e.message, 'err'); }
+};
+</script>
+</body>
+</html>
